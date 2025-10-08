@@ -77,6 +77,13 @@ To migrate the database:
 1. Set the DB_* environment variables locally or in Render.
 2. Run `node migrate.js` in the backend directory to execute SQL migrations.
 
+### Migration sur Render (après déploiement)
+Puisque Render ne migre pas automatiquement lors du build :
+1. Déployez le backend sur Render avec les variables d'environnement DB_* définies.
+2. Une fois déployé, allez dans le tableau de bord Render > votre service backend > onglet "Shell".
+3. Dans le shell, exécutez : `npm run migrate`
+4. Vérifiez les logs pour confirmer la création des tables.
+
 ## Notes
 - Ensure CORS_ORIGIN matches your Netlify site URL exactly.
 - For production, remove any localhost fallbacks in code.
