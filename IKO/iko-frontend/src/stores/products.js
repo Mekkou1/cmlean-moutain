@@ -1,0 +1,43 @@
+// src/store/products.js
+import { defineStore } from 'pinia'
+import api from '../services/api.js'
+
+export const useProductsStore = defineStore('products', {
+  state: () => ({
+    all: [],
+    filtered: [],
+    loading: false
+  }),
+  actions: {
+    async fetchProducts() {
+      this.loading = true
+      try {
+        const response = await api.get('/products')
+        this.setProducts(response.data)
+      } catch (error) {
+        console.error('Error fetching products:', error)
+      } finally {
+        this.loading = false
+      }
+    },
+    setProducts(products) {
+      // Fix image URL to include full path if image_url exists
+      const fixedProducts = products.map(product => ({
+        ...product,
+        image: product.image_url ? `http://localhost:3000${product.image_url}` : null
+      }))
+      this.all = fixedProducts
+      this.filtered = fixedProducts
+    },
+    filterByCategory(category) {
+      if (category) {
+        this.filtered = this.all.filter(p => p.category && p.category.toLowerCase().trim() === category.toLowerCase().trim())
+      } else {
+        this.filtered = this.all
+      }
+    },
+    getById(id) {
+      return this.all.find(p => p.id === parseInt(id))
+    }
+  }
+})

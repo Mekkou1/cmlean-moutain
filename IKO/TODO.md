@@ -1,0 +1,3 @@
+- [x] Update iko-backend/models/db.js to use Railway database credentials
+- [x] Update migration script to include iko_bd.sql dump file
+- [x] Provide instructions for running migration on Railway
