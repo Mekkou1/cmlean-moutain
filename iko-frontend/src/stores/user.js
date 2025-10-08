@@ -112,7 +112,7 @@ export const useUserStore = defineStore('user', {
         this.socket.disconnect()
       }
       const token = localStorage.getItem('token')
-      this.socket = io('http://localhost:3000', {
+      this.socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:3000', {
         auth: {
           token
         }
