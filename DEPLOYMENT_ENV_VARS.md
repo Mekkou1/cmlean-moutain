@@ -14,15 +14,16 @@ PORT=3000
 ```
 
 ## Backend (Render)
-Set the following environment variables in your Render service:
+Set the following environment variables in your Render service (using Railway public credentials):
 
-- `DB_HOST`: Railway database host (e.g., `mysql.railway.internal`)
-- `DB_USER`: Railway database user (e.g., `root`)
-- `DB_PASSWORD`: Railway database password
-- `DB_NAME`: Railway database name (e.g., `railway`)
-- `DB_PORT`: Railway database port (e.g., `3306`)
+- `DB_HOST`: `switchback.proxy.rlwy.net`
+- `DB_USER`: `root`
+- `DB_PASSWORD`: `diJsbwzBpPoKFyJLIfCPUIgybHiaUtzj`
+- `DB_NAME`: `railway`
+- `DB_PORT`: `10838`
 - `CORS_ORIGIN`: Frontend URL on Netlify (e.g., `https://your-netlify-site.netlify.app`)
 - `PORT`: Port for the server (Render sets this automatically, but can override if needed)
+- `JWT_SECRET`: Une clé secrète pour JWT (e.g., `iko_super_secret_key_2025`)
 
 ## Database (Railway)
 1. Create a MySQL database on Railway.
