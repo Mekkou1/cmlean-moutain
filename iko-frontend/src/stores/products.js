@@ -22,9 +22,10 @@ export const useProductsStore = defineStore('products', {
     },
     setProducts(products) {
       // Fix image URL to include full path if image_url exists
+      const baseUrl = import.meta.env.VITE_API_URL.replace('/api', '')
       const fixedProducts = products.map(product => ({
         ...product,
-        image: product.image_url ? `http://localhost:3000${product.image_url}` : null
+        image: product.image_url ? `${baseUrl}${product.image_url}` : null
       }))
       this.all = fixedProducts
       this.filtered = fixedProducts

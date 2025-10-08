@@ -35,6 +35,42 @@ Set the following environment variables in your Netlify site settings:
 - `VITE_API_URL`: Backend API URL on Render (e.g., `https://your-render-app.onrender.com/api`)
 - `VITE_SOCKET_URL`: Backend socket URL on Render (e.g., `https://your-render-app.onrender.com`)
 
+### Configuration Fichiers
+- **netlify.toml** : Configuré avec build command `npm run build`, publish `dist`, redirects pour SPA, Node version 20.
+- **_redirects** : Dans `public/`, pour routing SPA.
+- **PWA** : Manifest et service worker configurés.
+
+### Étapes de Déploiement
+
+1. **Créer un Compte Netlify** : Allez sur [netlify.com](https://netlify.com) et connectez-vous.
+
+2. **Connecter le Repository** : Liez votre repo GitHub avec le code iko-frontend.
+
+3. **Déployer le Site** :
+   - Cliquez "Add new site" > "Import an existing project"
+   - Sélectionnez le repo et la branche (main)
+   - Les paramètres de build sont automatiquement lus depuis `netlify.toml` :
+     - Build command: `npm run build`
+     - Publish directory: `dist`
+   - Cliquez "Deploy site"
+
+4. **Variables d'Environnement** (dans Netlify dashboard > Site settings > Environment variables) :
+   - `VITE_API_URL` : URL de votre backend Render + /api (ex: https://iko-backend.onrender.com/api)
+   - `VITE_SOCKET_URL` : URL de votre backend Render (ex: https://iko-backend.onrender.com)
+
+5. **Mettre à Jour CORS Backend** :
+   - Dans Render, mettez `CORS_ORIGIN` à l'URL Netlify (ex: https://iko-frontend.netlify.app)
+   - Redéployez le backend si nécessaire.
+
+6. **Redéployer Frontend** : Après avoir défini les env vars, déclenchez un nouveau déploiement dans Netlify.
+
+### Problèmes Courants et Solutions
+- **Build échoue** : Vérifiez les logs, assurez-vous que Node 20+ est utilisé.
+- **Routing SPA ne fonctionne pas** : Le `netlify.toml` gère les redirects.
+- **API calls échouent** : Vérifiez que `VITE_API_URL` est défini correctement.
+- **Images ne chargent pas** : Assuré que les URLs d'images utilisent l'URL de base dynamique.
+- **PWA ne s'installe pas** : Manifest et sw.js sont dans `public/`.
+
 ## Migration
 To migrate the database:
 1. Set the DB_* environment variables locally or in Render.
