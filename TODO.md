@@ -11,3 +11,6 @@
 - [x] Export data from MySQL and import into Supabase PostgreSQL (data included in schema).
 - [x] Test backend with Supabase PostgreSQL connection.
 - [x] Update deployment environment variables and documentation.
+- [x] Update all model files to use PostgreSQL syntax.
+- [x] Test backend endpoints with Supabase PostgreSQL.
+- [x] Verify frontend integration.
