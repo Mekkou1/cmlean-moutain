@@ -81,7 +81,7 @@ To migrate the database:
 ### Migration sur Render (après déploiement)
 Puisque Render ne migre pas automatiquement lors du build :
 1. Déployez le backend sur Render avec les variables d'environnement DB_* définies.
-2. Une fois déployé, allez dans le tableau de bord Render > votre service backend > onglet "Shell".
+2. Une fois déployé, allez dane  bord Render > votre service backend > onglet "Shell".
 3. Dans le shell, exécutez : `npm run migrate`
 4. Vérifiez les logs pour confirmer la création des tables.
 

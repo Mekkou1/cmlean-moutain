@@ -2,22 +2,22 @@ const db = require('./db')
 
 module.exports = {
   async getAll() {
-    const [rows] = await db.execute('SELECT * FROM categories')
-    return rows
+    const result = await db.query('SELECT * FROM categories')
+    return result.rows
   },
 
   async create(name) {
-    const [res] = await db.execute('INSERT INTO categories (name) VALUES (?)', [name])
-    return res.insertId
+    const result = await db.query('INSERT INTO categories (name) VALUES ($1) RETURNING id', [name])
+    return result.rows[0].id
   },
 
   async update(id, name) {
-    const [res] = await db.execute('UPDATE categories SET name = ? WHERE id = ?', [name, id])
-    return res.affectedRows > 0
+    const result = await db.query('UPDATE categories SET name = $1 WHERE id = $2', [name, id])
+    return result.rowCount > 0
   },
 
   async delete(id) {
-    const [res] = await db.execute('DELETE FROM categories WHERE id = ?', [id])
-    return res.affectedRows > 0
+    const result = await db.query('DELETE FROM categories WHERE id = $1', [id])
+    return result.rowCount > 0
   }
 }
