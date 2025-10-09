@@ -9,4 +9,14 @@ const pool = new Pool({
   family: 4, // Force IPv4
 })
 
+// Log successful connections
+pool.on('connect', client => {
+  console.log('Connected to Supabase PostgreSQL');
+})
+
+// Log connection errors
+pool.on('error', (err, client) => {
+  console.error('Unexpected error on idle client', err);
+})
+
 module.exports = pool
