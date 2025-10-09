@@ -14,9 +14,10 @@
               <li><a class="dropdown-item" @click="logout">Déconnexion</a></li>
             </ul>
           </div>
-          <div v-if="!userStore.isAuthenticated" class="d-flex mt-1">
-            <router-link to="/login" class="btn btn-outline-success btn-sm me-1">Connexion</router-link>
-            <router-link to="/register" class="btn btn-success btn-sm">Inscription</router-link>
+          <div v-if="!userStore.isAuthenticated" class="mt-1">
+            <router-link to="/login" class="btn btn-link text-dark">
+              <i class="bi bi-person"></i>
+            </router-link>
           </div>
         </div>
         <div class="d-flex">
