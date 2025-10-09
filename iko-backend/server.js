@@ -8,7 +8,17 @@ const { Server } = require('socket.io')
 require('dotenv').config()
 
 const app = express()
-app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }))
+const corsOptions = {
+  origin: process.env.CORS_ORIGIN,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  exposedHeaders: ['Authorization'],
+  preflightContinue: false,
+  optionsSuccessStatus: 204
+}
+
+app.use(cors(corsOptions))
 app.use(helmet())
 app.use(express.json())
 

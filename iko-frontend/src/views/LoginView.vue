@@ -1,7 +1,7 @@
 <template>
   <section class="container py-5">
     <div class="row justify-content-center">
-      <div class="col-md-6">
+      <div class="col-12 col-md-6">
         <h2 class="text-gradient mb-4 text-center">Connexion</h2>
         <form @submit.prevent="handleLogin" class="card p-4 shadow">
           <div class="mb-3">
