@@ -14,3 +14,14 @@
 - [x] Update all model files to use PostgreSQL syntax.
 - [x] Test backend endpoints with Supabase PostgreSQL.
 - [x] Verify frontend integration.
+- [ ] Test all backend endpoints on production:
+  - GET /api/categories
+  - GET /api/products
+  - GET /api/payment-methods
+  - GET /api/users (requires auth)
+  - POST /api/users/login
+  - GET /api/cart (requires auth)
+  - POST /api/orders (requires auth)
+  - GET /api/orders (requires auth)
+  - POST /api/payments (requires auth)
+- [ ] Test frontend integration with deployed backend (login, products, cart, checkout).
