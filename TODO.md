@@ -1,14 +1,13 @@
-# Deployment Readiness Tasks
+# Migration to Supabase PostgreSQL
 
-## Backend (Render)
-- [x] Update iko-backend/models/db.js: Replace hardcoded DB credentials with environment variables
-- [x] Update iko-backend/server.js: Ensure CORS origin uses environment variable for production
-- [x] Verify iko-backend/migrate.js for Railway DB migration
+## Steps
 
-## Frontend (Netlify)
-- [x] Update iko-frontend/src/stores/user.js: Replace hardcoded socket URL with environment variable
-- [x] Confirm VITE_API_URL usage in iko-frontend/src/services/api.js
-- [x] Verify _redirects for SPA routing
-
-## Environment Variables Setup
-- [x] Provide instructions for setting env vars on Render, Railway, Netlify
+- [x] Setup Supabase project and get PostgreSQL connection details.
+- [x] Add Supabase credentials to backend environment variables.
+- [x] Replace MySQL connection in iko-backend/models/db.js with PostgreSQL client.
+- [x] Convert MySQL schema SQL (iko_bd .sql) to PostgreSQL compatible SQL.
+- [x] Create new migration scripts for PostgreSQL.
+- [x] Update iko-backend/migrate.js to run PostgreSQL migration scripts.
+- [x] Export data from MySQL and import into Supabase PostgreSQL (data included in schema).
+- [x] Test backend with Supabase PostgreSQL connection.
+- [x] Update deployment environment variables and documentation.

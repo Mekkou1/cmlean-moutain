@@ -14,21 +14,22 @@ PORT=3000
 ```
 
 ## Backend (Render)
-Set the following environment variables in your Render service (using Railway public credentials):
+Set the following environment variables in your Render service (using Supabase PostgreSQL credentials):
 
-- `DB_HOST`: `switchback.proxy.rlwy.net`
-- `DB_USER`: `root`
-- `DB_PASSWORD`: `diJsbwzBpPoKFyJLIfCPUIgybHiaUtzj`
-- `DB_NAME`: `railway`
-- `DB_PORT`: `10838`
-- `CORS_ORIGIN`: Frontend URL on Netlify (e.g., `https://your-netlify-site.netlify.app`)
+- `DB_HOST`: `db.zdidntsvvazrfydcjfxy.supabase.co`
+- `DB_USER`: `postgres`
+- `DB_PASSWORD`: `iko_bd2025@@`
+- `DB_NAME`: `postgres`
+- `DB_PORT`: `5432`
+- `CORS_ORIGIN`: Frontend URL on Netlify (e.g., `https://jusiko.netlify.app`)
 - `PORT`: Port for the server (Render sets this automatically, but can override if needed)
 - `JWT_SECRET`: Une clé secrète pour JWT (e.g., `iko_super_secret_key_2025`)
 
-## Database (Railway)
-1. Create a MySQL database on Railway.
-2. Get the connection details from Railway dashboard.
+## Database (Supabase)
+1. Create a PostgreSQL database on Supabase.
+2. Get the connection details from Supabase dashboard.
 3. Use these details to set the DB_* variables in Render.
+4. Run migration on Render shell: `npm run migrate` after deployment.
 
 ## Frontend (Netlify)
 Set the following environment variables in your Netlify site settings:
