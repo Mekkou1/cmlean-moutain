@@ -33,7 +33,7 @@ const upload = multer({ storage: storage })
 
 // Servir les fichiers statiques depuis le dossier uploads
 const corsOptionsForUploads = {
-  origin: 'http://localhost:5173',
+  origin: process.env.CORS_ORIGIN,
   credentials: true,
   methods: ['GET', 'HEAD'],
   allowedHeaders: ['Content-Type']
