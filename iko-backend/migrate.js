@@ -6,6 +6,7 @@ require('dotenv').config();
 async function migrate() {
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
+    family: 4, // Force IPv4
   });
 
   const client = await pool.connect();
