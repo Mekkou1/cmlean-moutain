@@ -96,7 +96,7 @@
           <i class="bi bi-shop icon-futuristic"></i>
           <h5>Clients</h5>
           <p>Prosuma, hôtels, cafés, épiceries fines.</p>
-          <img src="@/assets/images/prosuma.jpg" alt="Logo Prosuma" class="feature-img" />
+          <img src="@/assets/images/Prosuma.jpg" alt="Logo Prosuma" class="feature-img" />
         </div>
       </div>
     </div>
