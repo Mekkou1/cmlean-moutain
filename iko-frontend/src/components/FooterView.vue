@@ -24,9 +24,9 @@
         <div class="col-md-4 mb-4">
           <h5>Contact</h5>
           <p>Email : contact@iko-fruits.com</p>
-          <p>Téléphone : +225 01 23 45 67 89</p>
+          <p>Téléphone : +225 07 08 88 88 99</p>
           <div class="social-icons mt-3">
-            <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100063819577337" target="_blank" rel="noopener noreferrer" class="me-3"><i class="bi bi-facebook"></i></a>
             <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
             <a href="https://wa.me/225708888899" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
           </div>

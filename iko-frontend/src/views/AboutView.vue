@@ -50,7 +50,7 @@
 
       <div class="row mt-4 g-4">
         <div class="col-12 col-md-4 text-center">
-          <i class="bi bi-bottle icon-futuristic"></i>
+           <i class="bi bi-cup-straw icon-futuristic"></i>
           <h5>Particuliers</h5>
           <p>Bouteilles verre 33 cl – packs de 12 ou 24.</p>
           <img src="@/assets/images/bouteille-verre.jpg" alt="Conditionnement particulier" class="feature-img" />
@@ -96,6 +96,7 @@
           <i class="bi bi-shop icon-futuristic"></i>
           <h5>Clients</h5>
           <p>Prosuma, hôtels, cafés, épiceries fines.</p>
+          <img src="@/assets/images/prosuma.jpg" alt="Logo Prosuma" class="feature-img" />
         </div>
       </div>
     </div>

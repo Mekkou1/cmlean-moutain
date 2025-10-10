@@ -17,19 +17,16 @@
           <i class="bi bi-droplet-half icon-futuristic"></i>
           <h5>100% Naturel</h5>
           <p>Sans sucre ajouté, sans conservateur, juste le fruit.</p>
-          <img src="@/assets/images/naturel.png" alt="Illustration jus naturel" class="feature-img" />
         </div>
         <div class="col-12 col-md-4">
           <i class="bi bi-recycle icon-futuristic"></i>
           <h5>Écoresponsable</h5>
           <p>Emballages recyclables et production locale.</p>
-          <img src="@/assets/images/ecoresponsable.png" alt="Illustration écoresponsable" class="feature-img" />
         </div>
         <div class="col-12 col-md-4">
           <i class="bi bi-lightning-charge icon-futuristic"></i>
           <h5>Énergisant</h5>
           <p>Des jus qui boostent naturellement votre vitalité.</p>
-          <img src="@/assets/images/energie.jpg" alt="Illustration énergie naturelle" class="feature-img" />
         </div>
       </div>
     </div>

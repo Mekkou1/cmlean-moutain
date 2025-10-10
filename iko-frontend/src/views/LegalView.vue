@@ -8,24 +8,25 @@
         Le site <strong>IKO</strong> est édité par :<br />
         <strong>IKO SARL</strong><br />
         Siège social : Abidjan, Côte d’Ivoire<br />
-        Numéro RCCM : CI-ABJ-2025-B-12345<br />
+        Numéro RCCM : CI-GRDBSM-2021-B-235<br />
         Capital social : 1 000 000 FCFA<br />
-        Email : contact@iko.ci<br />
-        Téléphone : +225 XX XX XX XX
+        Email : jusikoinfos@gmail.com<br />
+        Téléphone : +225 07 08 88 88 99
       </p>
 
       <h5 class="mt-4">2. Hébergement</h5>
       <p>
         Le site est hébergé par :<br />
-        <strong>Hostinger International Ltd</strong><br />
-        Adresse : 61 Lordou Vironos Street, Larnaca 6023, Chypre<br />
-        Site : www.hostinger.com
+        <strong>Netlify Inc.</strong><br />
+        Adresse : 2325 3rd Street, Suite 215, San Francisco, CA 94107, USA<br />
+        Site : www.netlify.com
       </p>
 
       <h5 class="mt-4">3. Conception et développement</h5>
       <p>
         Site conçu et développé par <strong>Techartisan</strong><br />
-        Email : techartisan@tonmail.com<br />
+        Email : derection.techartisan@gmail.com<br />
+        Téléphone : +225 07 07 88 63 30 / 07 13 89 47 07 / 01 53 60 72 34 
         Tous droits réservés © 2025
       </p>
 
@@ -42,7 +43,7 @@
       </p>
       <p>
         Vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données.  
-        Pour exercer ces droits, contactez-nous à : <strong>contact@iko.ci</strong>
+        Pour exercer ces droits, contactez-nous à : <strong>jusikoinfos@gmail.com</strong>
       </p>
 
       <h5 class="mt-4">6. Cookies</h5>
