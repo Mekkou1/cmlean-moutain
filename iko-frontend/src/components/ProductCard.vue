@@ -40,4 +40,19 @@ export default {
   height: 100%;
   object-fit: cover;
 }
+
+@media (max-width: 768px) {
+  .image-container {
+    height: 180px;
+  }
+  .image-container img {
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 576px) {
+  .image-container {
+    height: 160px;
+  }
+}
 </style>
