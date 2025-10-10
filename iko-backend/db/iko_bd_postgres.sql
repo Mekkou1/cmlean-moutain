@@ -22,6 +22,9 @@ INSERT INTO categories (id, name) VALUES
 (8, 'Cocktail bidon 5L')
 ON CONFLICT (id) DO NOTHING;
 
+-- Reset sequence for categories
+SELECT setval('categories_id_seq', COALESCE((SELECT MAX(id) FROM categories), 1));
+
 -- Table: users
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
@@ -38,6 +41,9 @@ INSERT INTO users (id, name, email, password, role, created_at) VALUES
 (3, 'Mekingbin Franck KOUADIO', 'bloguerfranck@gmail.com', '$2b$12$NPgXBh951sX6gc2t.JZaiOZ69mObRgQyAurxhWf1YfU46DUagTKrK', 'admin', '2025-10-01 14:37:15'),
 (4, 'Ange Honorine Pascale ', 'Angiek@iko.com', '$2b$12$oldXtnRkmjZy/Jmf8lXJw.LazqQ3C87mWnumZ4aPq8wR137jNMb5e', 'admin', '2025-10-01 19:49:11')
 ON CONFLICT (email) DO NOTHING;
+
+-- Reset sequence for users
+SELECT setval('users_id_seq', COALESCE((SELECT MAX(id) FROM users), 1));
 
 -- Table: products
 CREATE TABLE IF NOT EXISTS products (
@@ -60,6 +66,9 @@ INSERT INTO products (id, name, description, price, stock, image_url, category_i
 (5, 'Pur jus ananas 33 (Pack12)', '', 8400.00, 10, '/uploads/1759490503241-Ananas-blt.png', 3, '2025-10-01 20:22:25'),
 (6, 'Pur jus ananas bidon', '', 8000.00, 10, NULL, 4, '2025-10-01 20:44:05')
 ON CONFLICT (id) DO NOTHING;
+
+-- Reset sequence for products
+SELECT setval('products_id_seq', COALESCE((SELECT MAX(id) FROM products), 1));
 
 -- Table: orders
 CREATE TABLE IF NOT EXISTS orders (
@@ -101,6 +110,9 @@ INSERT INTO orders (id, user_id, total_price, status, created_at, name, phone, a
 (25, 3, 50400.00, 'confirmée', '2025-10-03 20:37:24', 'Mekingbin Franck KOUADIO', '0707886330', 'Yopougon Azito'),
 (26, 3, 16800.00, 'confirmée', '2025-10-03 20:55:39', 'Mekingbin Franck KOUADIO', '0707886330', 'Yopougon Azito')
 ON CONFLICT (id) DO NOTHING;
+
+-- Reset sequence for orders
+SELECT setval('orders_id_seq', COALESCE((SELECT MAX(id) FROM orders), 1));
 
 -- Table: order_items
 CREATE TABLE IF NOT EXISTS order_items (
@@ -145,6 +157,9 @@ INSERT INTO order_items (id, order_id, product_id, quantity, price) VALUES
 (31, 26, 1, 1, 16800.00)
 ON CONFLICT (id) DO NOTHING;
 
+-- Reset sequence for order_items
+SELECT setval('order_items_id_seq', COALESCE((SELECT MAX(id) FROM order_items), 1));
+
 -- Table: payment_methods
 CREATE TABLE IF NOT EXISTS payment_methods (
   id SERIAL PRIMARY KEY,
@@ -162,6 +177,9 @@ INSERT INTO payment_methods (id, name, description, created_at, updated_at) VALU
 (4, 'visa', 'Visa Card', '2025-10-02 12:12:08', '2025-10-02 12:12:08'),
 (5, 'cod', 'Payer à la livraison', '2025-10-02 12:51:29', '2025-10-02 12:51:29')
 ON CONFLICT (name) DO NOTHING;
+
+-- Reset sequence for payment_methods
+SELECT setval('payment_methods_id_seq', COALESCE((SELECT MAX(id) FROM payment_methods), 1));
 
 -- Table: payments
 CREATE TABLE IF NOT EXISTS payments (

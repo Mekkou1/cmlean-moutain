@@ -30,25 +30,19 @@ const limiter = rateLimit({
 })
 app.use(limiter)
 
-// Configuration multer pour l'upload d'images
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, 'uploads/')
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + '-' + file.originalname)
+// Configuration multer pour l'upload d'images (mémoire uniquement)
+const storage = multer.memoryStorage()
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true)
+    } else {
+      cb(new Error('Only image files are allowed'), false)
+    }
   }
 })
-const upload = multer({ storage: storage })
-
-// Servir les fichiers statiques depuis le dossier uploads
-const corsOptionsForUploads = {
-  origin: process.env.CORS_ORIGIN,
-  credentials: true,
-  methods: ['GET', 'HEAD'],
-  allowedHeaders: ['Content-Type']
-}
-app.use('/uploads', cors(corsOptionsForUploads), express.static('uploads'))
 
 const server = http.createServer(app)
 const { init } = require('./io')

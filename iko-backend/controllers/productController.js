@@ -1,4 +1,5 @@
 const productModel = require('../models/productModel')
+const supabase = require('../config/supabase')
 
 exports.getAll = async (req, res) => {
   const products = await productModel.getAll()
@@ -41,7 +42,31 @@ exports.create = async (req, res) => {
     }
 
     const productData = { name: name.trim(), price: parseFloat(price), stock: parseInt(stock), description: description ? description.trim() : '' }
-    productData.image_url = req.file ? `/uploads/${req.file.filename}` : null
+
+    // Handle image upload to Supabase
+    if (req.file) {
+      const fileName = `${Date.now()}-${req.file.originalname}`
+      const { data, error: uploadError } = await supabase.storage
+        .from('images') // Bucket name - create this in Supabase dashboard
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          upsert: false
+        })
+
+      if (uploadError) {
+        console.error('Supabase upload error:', uploadError)
+        return res.status(500).json({ error: 'Failed to upload image' })
+      }
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from('images')
+        .getPublicUrl(fileName)
+
+      productData.image_url = urlData.publicUrl
+    } else {
+      productData.image_url = null
+    }
 
     // Get category_id from category name
     const categoryModel = require('../models/categoryModel')
@@ -92,7 +117,31 @@ exports.update = async (req, res) => {
     }
 
     const productData = { name: name.trim(), price: parseFloat(price), stock: parseInt(stock), description: description ? description.trim() : '' }
-    productData.image_url = req.file ? `/uploads/${req.file.filename}` : null
+
+    // Handle image upload to Supabase
+    if (req.file) {
+      const fileName = `${Date.now()}-${req.file.originalname}`
+      const { data, error: uploadError } = await supabase.storage
+        .from('images') // Bucket name - create this in Supabase dashboard
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          upsert: false
+        })
+
+      if (uploadError) {
+        console.error('Supabase upload error:', uploadError)
+        return res.status(500).json({ error: 'Failed to upload image' })
+      }
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from('images')
+        .getPublicUrl(fileName)
+
+      productData.image_url = urlData.publicUrl
+    } else {
+      productData.image_url = null
+    }
 
     // Get category_id from category name
     const categoryModel = require('../models/categoryModel')
