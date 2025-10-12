@@ -22,8 +22,14 @@ exports.create = async (req, res) => {
     return res.status(403).json({ error: 'Admin access required' })
   }
   try {
+    console.log('=== CREATE PRODUCT START ===')
     console.log('Received product data:', req.body)
-    console.log('Received file:', req.file ? req.file.filename : 'No file')
+    console.log('Received file details:', req.file ? {
+      filename: req.file.filename,
+      originalname: req.file.originalname,
+      size: req.file.size,
+      mimetype: req.file.mimetype
+    } : 'No file received')
 
     const { name, price, stock, category, description } = req.body
 
@@ -45,7 +51,10 @@ exports.create = async (req, res) => {
 
     // Handle image upload to Supabase
     if (req.file) {
+      console.log('Starting image upload to Supabase...')
       const fileName = `${Date.now()}-${req.file.originalname}`
+      console.log('Generated filename:', fileName)
+
       const { data, error: uploadError } = await supabase.storage
         .from('images') // Bucket name - create this in Supabase dashboard
         .upload(fileName, req.file.buffer, {
@@ -54,17 +63,26 @@ exports.create = async (req, res) => {
         })
 
       if (uploadError) {
-        console.error('Supabase upload error:', uploadError)
-        return res.status(500).json({ error: 'Failed to upload image' })
+        console.error('Supabase upload error details:', {
+          message: uploadError.message,
+          status: uploadError.status,
+          statusCode: uploadError.statusCode,
+          details: uploadError.details
+        })
+        return res.status(500).json({ error: 'Failed to upload image', details: uploadError.message })
       }
+
+      console.log('Upload successful, data:', data)
 
       // Get public URL
       const { data: urlData } = supabase.storage
         .from('images')
         .getPublicUrl(fileName)
 
+      console.log('Public URL generated:', urlData.publicUrl)
       productData.image_url = urlData.publicUrl
     } else {
+      console.log('No file provided, setting image_url to null')
       productData.image_url = null
     }
 
@@ -82,13 +100,15 @@ exports.create = async (req, res) => {
 
     productData.category_id = cat.id
 
-    console.log('Final product data:', productData)
+    console.log('Final product data before DB insert:', productData)
 
     const id = await productModel.create(productData)
+    console.log('Product created with ID:', id)
+    console.log('=== CREATE PRODUCT END ===')
     res.json({ productId: id })
   } catch (error) {
-    console.error('Error creating product:', error)
-    res.status(500).json({ error: 'Failed to create product' })
+    console.error('Error creating product:', error.message, error.stack)
+    res.status(500).json({ error: 'Failed to create product', details: error.message })
   }
 }
 
@@ -97,8 +117,15 @@ exports.update = async (req, res) => {
     return res.status(403).json({ error: 'Admin access required' })
   }
   try {
+    console.log('=== UPDATE PRODUCT START ===')
+    console.log('Product ID:', req.params.id)
     console.log('Received product update data:', req.body)
-    console.log('Received file:', req.file ? req.file.filename : 'No file')
+    console.log('Received file details:', req.file ? {
+      filename: req.file.filename,
+      originalname: req.file.originalname,
+      size: req.file.size,
+      mimetype: req.file.mimetype
+    } : 'No file received')
 
     const { name, price, stock, category, description } = req.body
 
@@ -120,7 +147,10 @@ exports.update = async (req, res) => {
 
     // Handle image upload to Supabase
     if (req.file) {
+      console.log('Starting image upload to Supabase for update...')
       const fileName = `${Date.now()}-${req.file.originalname}`
+      console.log('Generated filename for update:', fileName)
+
       const { data, error: uploadError } = await supabase.storage
         .from('images') // Bucket name - create this in Supabase dashboard
         .upload(fileName, req.file.buffer, {
@@ -129,27 +159,38 @@ exports.update = async (req, res) => {
         })
 
       if (uploadError) {
-        console.error('Supabase upload error:', uploadError)
-        return res.status(500).json({ error: 'Failed to upload image' })
+        console.error('Supabase upload error details for update:', {
+          message: uploadError.message,
+          status: uploadError.status,
+          statusCode: uploadError.statusCode,
+          details: uploadError.details
+        })
+        return res.status(500).json({ error: 'Failed to upload image', details: uploadError.message })
       }
+
+      console.log('Upload successful for update, data:', data)
 
       // Get public URL
       const { data: urlData } = supabase.storage
         .from('images')
         .getPublicUrl(fileName)
 
+      console.log('Public URL generated for update:', urlData.publicUrl)
       productData.image_url = urlData.publicUrl
     } else {
-      productData.image_url = null
+      console.log('No new file provided for update, keeping existing image_url')
+      // For update, if no new file, keep the existing image_url
+      const existingProduct = await productModel.getById(req.params.id)
+      productData.image_url = existingProduct ? existingProduct.image_url : null
     }
 
     // Get category_id from category name
     const categoryModel = require('../models/categoryModel')
     const categories = await categoryModel.getAll()
-    console.log('Available categories:', categories)
+    console.log('Available categories for update:', categories)
 
     const cat = categories.find(c => c.name === category)
-    console.log('Selected category:', category, 'Found:', cat)
+    console.log('Selected category for update:', category, 'Found:', cat)
 
     if (!cat) {
       return res.status(400).json({ error: 'Category not found' })
@@ -157,13 +198,15 @@ exports.update = async (req, res) => {
 
     productData.category_id = cat.id
 
-    console.log('Final product update data:', productData)
+    console.log('Final product update data before DB update:', productData)
 
     await productModel.update(req.params.id, productData)
+    console.log('Product updated successfully')
+    console.log('=== UPDATE PRODUCT END ===')
     res.json({ message: 'Produit mis à jour avec succès' })
   } catch (error) {
-    console.error('Error updating product:', error)
-    res.status(500).json({ error: 'Failed to update product' })
+    console.error('Error updating product:', error.message, error.stack)
+    res.status(500).json({ error: 'Failed to update product', details: error.message })
   }
 }
 

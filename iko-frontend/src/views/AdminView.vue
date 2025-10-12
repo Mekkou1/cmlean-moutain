@@ -45,7 +45,7 @@
               <textarea v-model="newProduct.description" class="form-control" placeholder="Description" rows="2"></textarea>
             </div>
             <div class="col-md-3">
-              <input type="file" @change="handleImageChange" class="form-control" accept="image/*" />
+              <input type="file" ref="imageInput" @change="handleImageChange" class="form-control" accept="image/*" />
             </div>
             <div class="col-md-2">
               <button type="submit" class="btn btn-success">{{ editingProduct ? 'Modifier Produit' : 'Ajouter Produit' }}</button>
@@ -257,6 +257,7 @@ export default {
     const newProduct = ref({ name: '', price: '', stock: '', category: '', description: '' })
     const newCategory = ref({ name: '' })
     const selectedImage = ref(null)
+    const imageInput = ref(null)
     const selectedOrder = ref({})
     const showModal = ref(false)
     const editingProduct = ref(null)
@@ -350,6 +351,14 @@ export default {
 
     const createProduct = async () => {
       try {
+        console.log('=== FRONTEND CREATE/UPDATE PRODUCT START ===')
+        console.log('New product data:', newProduct.value)
+        console.log('Selected image:', selectedImage.value ? {
+          name: selectedImage.value.name,
+          size: selectedImage.value.size,
+          type: selectedImage.value.type
+        } : 'No image selected')
+
         const formData = new FormData()
         formData.append('name', newProduct.value.name)
         formData.append('price', newProduct.value.price)
@@ -358,19 +367,44 @@ export default {
         formData.append('description', newProduct.value.description)
         if (selectedImage.value) {
           formData.append('image', selectedImage.value)
+          console.log('Image appended to FormData')
+        } else {
+          console.log('No image appended to FormData')
         }
 
+        console.log('FormData contents:')
+        for (let [key, value] of formData.entries()) {
+          if (value instanceof File) {
+            console.log(`${key}: File(${value.name}, ${value.size} bytes, ${value.type})`)
+          } else {
+            console.log(`${key}: ${value}`)
+          }
+        }
+
+        let response
         if (editingProduct.value) {
-          await api.put(`/products/${editingProduct.value.id}`, formData)
+          console.log('Sending PUT request to update product ID:', editingProduct.value.id)
+          response = await api.put(`/products/${editingProduct.value.id}`, formData)
+          console.log('Update response:', response)
           editingProduct.value = null
         } else {
-          await api.post('/products', formData)
+          console.log('Sending POST request to create product')
+          response = await api.post('/products', formData)
+          console.log('Create response:', response)
         }
+
+        console.log('Product operation successful')
         newProduct.value = { name: '', price: '', stock: '', category: '', description: '' }
         selectedImage.value = null
+        // Reset the file input
+        if (imageInput.value) {
+          imageInput.value.value = ''
+        }
         fetchProducts()
+        console.log('=== FRONTEND CREATE/UPDATE PRODUCT END ===')
       } catch (error) {
         console.error('Erreur lors de la création ou mise à jour du produit:', error)
+        console.error('Error details:', error.response ? error.response.data : error.message)
       }
     }
 
@@ -427,6 +461,9 @@ export default {
       editingProduct.value = null
       newProduct.value = { name: '', price: '', stock: '', category: '', description: '' }
       selectedImage.value = null
+      if (imageInput.value) {
+        imageInput.value.value = ''
+      }
     }
 
     const editCategory = (category) => {
@@ -542,6 +579,7 @@ export default {
       toggleTooltip,
       filters,
       pagination,
+      imageInput,
       createProduct,
       createCategory,
       showDetails,
