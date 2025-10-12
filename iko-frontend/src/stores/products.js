@@ -21,11 +21,13 @@ export const useProductsStore = defineStore('products', {
       }
     },
     setProducts(products) {
-      // Fix image URL to include full path if image_url exists
+      // Fix image URL: use absolute URL if already provided (e.g., Supabase), else prepend baseUrl for relative paths
       const baseUrl = import.meta.env.VITE_API_URL.replace('/api', '')
       const fixedProducts = products.map(product => ({
         ...product,
-        image: product.image_url ? `${baseUrl}${product.image_url}` : null
+        image: product.image_url
+          ? (product.image_url.startsWith('http') ? product.image_url : `${baseUrl}${product.image_url}`)
+          : null
       }))
       this.all = fixedProducts
       this.filtered = fixedProducts

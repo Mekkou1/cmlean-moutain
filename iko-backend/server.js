@@ -22,6 +22,9 @@ app.use(cors(corsOptions))
 app.use(helmet())
 app.use(express.json())
 
+// Serve static files from uploads directory
+app.use('/uploads', express.static('uploads'))
+
 // Rate limiting middleware
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
