@@ -24,6 +24,8 @@ Set the following environment variables in your Render service (using Supabase P
 - `CORS_ORIGIN`: Frontend URL on Netlify (e.g., `https://jusiko.netlify.app`)
 - `PORT`: Port for the server (Render sets this automatically, but can override if needed)
 - `JWT_SECRET`: Une clé secrète pour JWT (e.g., `iko_super_secret_key_2025`)
+- `SUPABASE_URL`: Supabase project URL (e.g., `https://zdidntsvvazrfydcjfxy.supabase.co`)
+- `SUPABASE_SERVICE_ROLE_KEY`: Service role key from Supabase dashboard (under Settings > API)
 
 ## Database (Supabase)
 1. Create a PostgreSQL database on Supabase.

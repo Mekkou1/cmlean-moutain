@@ -7,10 +7,14 @@ Set the following environment variables in your Render service settings:
 ```
 DATABASE_URL=postgresql://postgres:iko_bd2025%40%40@db.zdidntsvvazrfydcjfxy.supabase.co:5432/postgres
 JWT_SECRET=your-jwt-secret
+SUPABASE_URL=https://zdidntsvvazrfydcjfxy.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 ```
 
 - `DATABASE_URL` is the full PostgreSQL connection string from your Supabase dashboard (under Settings > Database > Connection string).
 - `JWT_SECRET` is your secret key for JWT authentication.
+- `SUPABASE_URL` is the Supabase project URL from your Supabase dashboard (under Settings > API).
+- `SUPABASE_SERVICE_ROLE_KEY` is the service_role key from your Supabase dashboard (under Settings > API > service_role secret).
 
 Alternatively, if using separate variables:
 
@@ -21,6 +25,8 @@ DB_PASSWORD=iko_bd2025@@
 DB_NAME=postgres
 DB_PORT=5432
 JWT_SECRET=your-jwt-secret
+SUPABASE_URL=https://zdidntsvvazrfydcjfxy.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 ```
 
 ---

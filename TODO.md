@@ -1,27 +1,5 @@
-# Migration to Supabase PostgreSQL
-
-## Steps
-
-- [x] Setup Supabase project and get PostgreSQL connection details.
-- [x] Add Supabase credentials to backend environment variables.
-- [x] Replace MySQL connection in iko-backend/models/db.js with PostgreSQL client.
-- [x] Convert MySQL schema SQL (iko_bd .sql) to PostgreSQL compatible SQL.
-- [x] Create new migration scripts for PostgreSQL.
-- [x] Update iko-backend/migrate.js to run PostgreSQL migration scripts.
-- [x] Export data from MySQL and import into Supabase PostgreSQL (data included in schema).
-- [x] Test backend with Supabase PostgreSQL connection.
-- [x] Update deployment environment variables and documentation.
-- [x] Update all model files to use PostgreSQL syntax.
-- [x] Test backend endpoints with Supabase PostgreSQL.
-- [x] Verify frontend integration.
-- [ ] Test all backend endpoints on production:
-  - GET /api/categories
-  - GET /api/products
-  - GET /api/payment-methods
-  - GET /api/users (requires auth)
-  - POST /api/users/login
-  - GET /api/cart (requires auth)
-  - POST /api/orders (requires auth)
-  - GET /api/orders (requires auth)
-  - POST /api/payments (requires auth)
-- [ ] Test frontend integration with deployed backend (login, products, cart, checkout).
+- [x] Modifier iko-backend/config/supabase.js pour utiliser SUPABASE_SERVICE_ROLE_KEY
+- [x] Mettre à jour ENVIRONMENT_VARIABLES.md pour inclure SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY
+- [x] Mettre à jour DEPLOYMENT_ENV_VARS.md pour inclure SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY
+- [ ] Vérifier que SUPABASE_SERVICE_ROLE_KEY est défini dans les variables d'environnement
+- [x] Tester la fonctionnalité d'upload des fichiers (confirmé par l'utilisateur que cela fonctionne)
