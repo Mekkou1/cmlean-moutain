@@ -87,21 +87,26 @@ module.exports = {
 
   async getOrderWithItems(orderId) {
     console.log('Fetching order with items for orderId:', orderId)
-    const orderResult = await db.query('SELECT * FROM orders WHERE id = $1', [orderId])
-    if (orderResult.rows.length === 0) {
-      console.log('No order found for orderId:', orderId)
-      return null
-    }
+    try {
+      const orderResult = await db.query('SELECT * FROM orders WHERE id = $1', [orderId])
+      if (orderResult.rows.length === 0) {
+        console.log('No order found for orderId:', orderId)
+        return null
+      }
 
-    const itemResult = await db.query(
-      'SELECT oi.*, p.name, p.price as unit_price FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.order_id = $1',
-      [orderId]
-    )
-    console.log(`Fetched ${itemResult.rows.length} items for orderId:`, orderId)
+      const itemResult = await db.query(
+        'SELECT oi.*, p.name, p.price as unit_price FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.order_id = $1',
+        [orderId]
+      )
+      console.log(`Fetched ${itemResult.rows.length} items for orderId:`, orderId)
 
-    return {
-      ...orderResult.rows[0],
-      items: itemResult.rows
+      return {
+        ...orderResult.rows[0],
+        items: itemResult.rows
+      }
+    } catch (error) {
+      console.error('Error in getOrderWithItems:', error)
+      throw error
     }
   },
 

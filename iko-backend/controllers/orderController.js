@@ -79,12 +79,17 @@ exports.getAll = async (req, res) => {
     console.log('Options:', options)
     const result = await orderModel.getAll(options)
     console.log('Orders fetched from DB:', result.orders.length)
-    // Fetch items for each order
+    // Fetch items for each order with error handling
     const ordersWithItems = await Promise.all(
       result.orders.map(async (order) => {
-        const orderWithItems = await orderModel.getOrderWithItems(order.id)
-        console.log(`Order ID ${order.id} items fetched:`, orderWithItems ? orderWithItems.items.length : 0)
-        return { ...order, items: orderWithItems ? orderWithItems.items : [] }
+        try {
+          const orderWithItems = await orderModel.getOrderWithItems(order.id)
+          console.log(`Order ID ${order.id} items fetched:`, orderWithItems ? orderWithItems.items.length : 0)
+          return { ...order, items: orderWithItems ? orderWithItems.items : [] }
+        } catch (itemError) {
+          console.error(`Error fetching items for order ${order.id}:`, itemError.message)
+          return { ...order, items: [] } // Return order without items if fetching fails
+        }
       })
     )
     result.orders = ordersWithItems
