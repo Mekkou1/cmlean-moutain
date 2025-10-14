@@ -30,6 +30,9 @@
           <router-link to="/contact" class="btn btn-link text-dark ms-1">
             <i class="bi bi-envelope"></i>
           </router-link>
+          <router-link v-if="userStore.role === 'admin'" to="/admin" class="btn btn-link text-dark ms-1">
+            <i class="bi bi-gear"></i>
+          </router-link>
           <router-link to="/cart" class="btn btn-link text-dark position-relative ms-1">
             <i class="bi bi-cart"></i>
             <span v-if="cartStore.totalQuantity > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">{{ cartStore.totalQuantity }}</span>
