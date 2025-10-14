@@ -2,7 +2,7 @@
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container">
       <div class="d-flex justify-content-between align-items-start d-lg-none w-100">
-        <div class="d-flex flex-column">
+        <div class="d-flex flex-column flex-grow-1">
           <router-link to="/" class="navbar-brand fw-bold text-gradient">IKO</router-link>
           <div v-if="userStore.isAuthenticated" class="dropdown mt-1">
             <button class="btn btn-link text-dark dropdown-toggle p-0" type="button" id="mobileUserDropdown" data-bs-toggle="dropdown">
@@ -20,20 +20,20 @@
             </router-link>
           </div>
         </div>
-        <div class="d-flex">
-          <router-link to="/about" class="btn btn-link text-dark ms-1">
+        <div class="d-flex flex-shrink-0">
+          <router-link to="/about" class="btn btn-link text-dark">
             <i class="bi bi-info-circle"></i>
           </router-link>
-          <router-link to="/products" class="btn btn-link text-dark ms-1">
+          <router-link to="/products" class="btn btn-link text-dark">
             <i class="bi bi-shop"></i>
           </router-link>
-          <router-link to="/contact" class="btn btn-link text-dark ms-1">
+          <router-link to="/contact" class="btn btn-link text-dark">
             <i class="bi bi-envelope"></i>
           </router-link>
-          <router-link v-if="userStore.role === 'admin'" to="/admin" class="btn btn-link text-dark ms-1">
+          <router-link v-if="userStore.role === 'admin'" to="/admin" class="btn btn-link text-dark">
             <i class="bi bi-gear"></i>
           </router-link>
-          <router-link to="/cart" class="btn btn-link text-dark position-relative ms-1">
+          <router-link to="/cart" class="btn btn-link text-dark position-relative">
             <i class="bi bi-cart"></i>
             <span v-if="cartStore.totalQuantity > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">{{ cartStore.totalQuantity }}</span>
           </router-link>
