@@ -19,6 +19,7 @@
         <button class="btn" :class="tab === 'products' ? 'btn-success' : 'btn-outline-success'" @click="tab = 'products'">Produits</button>
         <button class="btn" :class="tab === 'categories' ? 'btn-success' : 'btn-outline-success'" @click="tab = 'categories'">Catégories</button>
         <button class="btn" :class="tab === 'orders' ? 'btn-success' : 'btn-outline-success'" @click="tab = 'orders'">Commandes</button>
+        <button class="btn" :class="tab === 'messages' ? 'btn-success' : 'btn-outline-success'" @click="tab = 'messages'">Messages</button>
       </div>
 
       <!-- Gestion des produits -->
@@ -210,6 +211,48 @@
         </div>
       </div>
 
+      <!-- Gestion des messages -->
+      <div v-if="tab === 'messages'">
+        <h4 class="mb-3">Messages de contact</h4>
+
+        <div v-if="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+
+        <table class="table table-hover table-bordered">
+          <thead class="table-light">
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="message in messages" :key="message.id" :class="{ 'table-warning': message.status === 'unread' }">
+              <td>{{ message.name }}</td>
+              <td>{{ message.email }}</td>
+              <td>
+                <span class="message-preview" @click="showMessageDetails(message)" style="cursor: pointer;">
+                  {{ message.message.length > 50 ? message.message.substring(0, 50) + '...' : message.message }}
+                </span>
+              </td>
+              <td>{{ new Date(message.created_at).toLocaleDateString() }}</td>
+              <td>
+                <select :value="message.status" @change="updateMessageStatus(message.id, $event.target.value)" class="form-select">
+                  <option value="unread">Non lu</option>
+                  <option value="read">Lu</option>
+                  <option value="replied">Répondu</option>
+                </select>
+              </td>
+              <td>
+                <button @click="deleteMessage(message)" class="btn btn-danger btn-sm">Supprimer</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <!-- Modal pour les détails de commande -->
       <div v-if="showModal" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
         <div class="modal-dialog modal-lg">
@@ -238,6 +281,31 @@
           </div>
         </div>
       </div>
+
+      <!-- Modal pour les détails du message -->
+      <div v-if="showMessageModal" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Message de {{ selectedMessage.name }}</h5>
+              <button type="button" class="btn-close" @click="showMessageModal = false"></button>
+            </div>
+            <div class="modal-body">
+              <p><strong>Nom:</strong> {{ selectedMessage.name }}</p>
+              <p><strong>Email:</strong> <a :href="'mailto:' + selectedMessage.email">{{ selectedMessage.email }}</a></p>
+              <p><strong>Date:</strong> {{ new Date(selectedMessage.created_at).toLocaleString() }}</p>
+              <p><strong>Statut:</strong> {{ selectedMessage.status }}</p>
+              <h6>Message:</h6>
+              <div class="message-content border p-3 bg-light">
+                {{ selectedMessage.message }}
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" @click="showMessageModal = false">Fermer</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div> <!-- ✅ fermeture du v-else -->
   </section>
 </template>
@@ -254,18 +322,22 @@ export default {
     const products = ref([])
     const categories = ref([])
     const orders = ref([])
+    const messages = ref([])
     const newProduct = ref({ name: '', price: '', stock: '', category: '', description: '' })
     const newCategory = ref({ name: '' })
     const selectedImage = ref(null)
     const imageInput = ref(null)
     const selectedOrder = ref({})
     const showModal = ref(false)
+    const selectedMessage = ref({})
+    const showMessageModal = ref(false)
     const editingProduct = ref(null)
     const editingCategory = ref(null)
     const errorMessage = ref('')
     const isFetchingOrders = ref(false)
     const isFetchingProducts = ref(false)
     const isFetchingCategories = ref(false)
+    const isFetchingMessages = ref(false)
     const tooltips = ref({})
 
     const toggleTooltip = (id) => {
@@ -342,6 +414,22 @@ export default {
         errorMessage.value = 'Erreur lors du chargement des commandes: ' + error.message
       } finally {
         isFetchingOrders.value = false
+      }
+    }
+
+    const fetchMessages = async () => {
+      console.log('fetchMessages called')
+      if (isFetchingMessages.value) return
+      isFetchingMessages.value = true
+      try {
+        console.log('Fetching messages from API')
+        const response = await api.get('/messages')
+        console.log('Messages response:', response.data)
+        messages.value = response.data
+      } catch (error) {
+        console.error('Erreur lors du chargement des messages:', error)
+      } finally {
+        isFetchingMessages.value = false
       }
     }
 
@@ -511,6 +599,31 @@ export default {
       }
     }
 
+    const showMessageDetails = (message) => {
+      selectedMessage.value = message
+      showMessageModal.value = true
+    }
+
+    const updateMessageStatus = async (messageId, status) => {
+      try {
+        await api.put(`/messages/${messageId}/status`, { status })
+        fetchMessages()
+      } catch (error) {
+        console.error('Erreur lors de la mise à jour du statut du message:', error)
+      }
+    }
+
+    const deleteMessage = async (message) => {
+      if (confirm(`Êtes-vous sûr de vouloir supprimer le message de "${message.name}" ?`)) {
+        try {
+          await api.delete(`/messages/${message.id}`)
+          fetchMessages()
+        } catch (error) {
+          console.error('Erreur lors de la suppression du message:', error)
+        }
+      }
+    }
+
     const debounceFetch = () => {
       clearTimeout(debounceTimer.value)
       debounceTimer.value = setTimeout(() => {
@@ -557,6 +670,7 @@ export default {
       fetchProducts()
       fetchCategories()
       fetchOrders()
+      fetchMessages()
     })
 
     return {
@@ -565,16 +679,20 @@ export default {
       products,
       categories,
       orders,
+      messages,
       newProduct,
       newCategory,
       selectedOrder,
       showModal,
+      selectedMessage,
+      showMessageModal,
       editingProduct,
       editingCategory,
       errorMessage,
       isFetchingOrders,
       isFetchingProducts,
       isFetchingCategories,
+      isFetchingMessages,
       tooltips,
       toggleTooltip,
       filters,
@@ -592,6 +710,9 @@ export default {
       deleteProduct,
       cancelEditCategory,
       deleteOrder,
+      showMessageDetails,
+      updateMessageStatus,
+      deleteMessage,
       debounceFetch,
       changePage,
       resetFilters,
