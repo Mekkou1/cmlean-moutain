@@ -1,5 +1,10 @@
-- [x] Modifier iko-backend/config/supabase.js pour utiliser SUPABASE_SERVICE_ROLE_KEY
-- [x] Mettre à jour ENVIRONMENT_VARIABLES.md pour inclure SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY
-- [x] Mettre à jour DEPLOYMENT_ENV_VARS.md pour inclure SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY
-- [ ] Vérifier que SUPABASE_SERVICE_ROLE_KEY est défini dans les variables d'environnement
-- [x] Tester la fonctionnalité d'upload des fichiers (confirmé par l'utilisateur que cela fonctionne)
+# TODO - Corrections pour smartphones et tablettes
+
+## Tâches à accomplir
+- [x] Modifier HeaderView.vue : Retirer les attributs Bootstrap du lien profil mobile
+- [x] Modifier base.css : Ajouter overflow-x: hidden au body pour éviter scroll horizontal
+- [ ] Tester la navigation vers le profil sur mobile/tablet
+- [ ] Vérifier l'absence de scroll horizontal
+
+## Statut
+En cours

@@ -9,7 +9,7 @@
               {{ userStore.name || userStore.email }}
             </button>
             <ul class="dropdown-menu">
-              <li><router-link to="/profile" class="dropdown-item" data-bs-toggle="collapse" data-bs-target="#navbarNav">Mon Profil</router-link></li>
+              <li><router-link to="/profile" class="dropdown-item">Mon Profil</router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" @click="logout">Déconnexion</a></li>
             </ul>
