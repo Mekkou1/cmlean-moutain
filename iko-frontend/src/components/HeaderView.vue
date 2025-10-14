@@ -9,7 +9,7 @@
               {{ userStore.name || userStore.email }}
             </button>
             <ul class="dropdown-menu">
-              <li><router-link to="/profile" class="dropdown-item">Mon Profil</router-link></li>
+              <li><router-link to="/profile" class="dropdown-item" @click="closeMobileDropdown">Mon Profil</router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" @click="logout">Déconnexion</a></li>
             </ul>
@@ -121,11 +121,21 @@ export default {
       }
     }
 
+    const closeMobileDropdown = () => {
+      // Fermer le dropdown mobile après navigation
+      const dropdown = document.getElementById('mobileUserDropdown')
+      if (dropdown) {
+        const bsDropdown = new bootstrap.Dropdown(dropdown)
+        bsDropdown.hide()
+      }
+    }
+
     return {
       userStore,
       cartStore,
       logout,
       closeMenu,
+      closeMobileDropdown,
       canInstall,
       installPWA
     }
