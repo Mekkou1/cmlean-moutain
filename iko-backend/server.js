@@ -59,6 +59,7 @@ app.use('/api/cart', require('./routes/cartRoutes'))
 app.use('/api/orders', require('./routes/orderRoutes'))
 app.use('/api/payments', require('./routes/paymentRoutes'))
 app.use('/api/payment-methods', require('./routes/paymentMethodRoutes'))
+app.use('/api', require('./routes/messageRoutes'))
 
 const PORT = process.env.PORT || 3000
 server.listen(PORT, () => {
